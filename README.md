@@ -1,25 +1,25 @@
 # jscyl
 
-Eine Java-Library (Maven) für KI-basiertes Bild-Upscaling (kompatibel mit [Upscayl](https://github.com/upscayl/upscayl) / Real-ESRGAN `.param` + `.bin` Modellen) über einen dünnen [Project Panama (FFM API)](https://openjdk.org/jeps/454)-Wrapper um `ncnn`.
+A Java (Maven) library for AI-based image upscaling (compatible with [Upscayl](https://github.com/upscayl/upscayl) / Real-ESRGAN `.param` + `.bin` models) via a thin [Project Panama (FFM API)](https://openjdk.org/jeps/454) wrapper around `ncnn`.
 
-## Voraussetzungen
+## Requirements
 
 - Java 22+ (Project Panama Foreign Function & Memory API)
 - Maven 3.9+
-- Beim Start der JVM: `--enable-native-access=ALL-UNNAMED` (oder den jeweiligen Modulnamen)
+- JVM flag: `--enable-native-access=ALL-UNNAMED` (or the respective module name)
 
-Die native `ncnn.dll` für `windows-x86_64` ist in `src/main/resources/natives/windows-x86_64/ncnn.dll` gebündelt und wird automatisch geladen. Alternativ kann ein eigener Pfad über `-Djscyl.ncnn.path=/pfad/zu/ncnn.dll` (bzw. `libncnn.so` / `libncnn.dylib`) angegeben werden.
+The native `ncnn.dll` for `windows-x86_64` is bundled at `src/main/resources/natives/windows-x86_64/ncnn.dll` and loaded automatically. Alternatively, you can specify a custom path via `-Djscyl.ncnn.path=/path/to/ncnn.dll` (or `libncnn.so` / `libncnn.dylib`).
 
-## Installation & Test
+## Build & Test
 
 ```bash
 mvn test
 mvn install
 ```
 
-Der Test skaliert `src/test/resources/images/sample.png` (64×64) mit dem Real-ESRGAN-Modell `realesr-animevideov3-x4` auf 4-fache Größe (256×256) und speichert das Ergebnis unter `target/test-output/sample-4x.png`.
+The test suite upscales `src/test/resources/images/sample.png` (64×64) by 4× to 256×256 using the Real-ESRGAN `realesr-animevideov3-x4` model and writes the result to `target/test-output/sample-4x.png`.
 
-## Einbindung per Maven
+## Maven Dependency
 
 ```xml
 <dependency>
@@ -29,7 +29,7 @@ Der Test skaliert `src/test/resources/images/sample.png` (64×64) mit dem Real-E
 </dependency>
 ```
 
-## Verwendung
+## Usage
 
 ```java
 import io.github.jscyl.ImageUpscaler;
@@ -39,7 +39,7 @@ import java.nio.file.Path;
 UpscaleOptions options = UpscaleOptions.builder()
         .tileSize(200)
         .tilePad(10)
-        .useVulkan(false) // true für GPU-Beschleunigung über Vulkan
+        .useVulkan(false) // set to true for Vulkan GPU acceleration
         .build();
 
 try (ImageUpscaler upscaler = ImageUpscaler.create(
@@ -50,7 +50,7 @@ try (ImageUpscaler upscaler = ImageUpscaler.create(
 }
 ```
 
-## Lizenzen
+## Licenses
 
-- Dieses Projekt steht unter der [Apache License 2.0](LICENSE).
-- Enthaltene Drittkomponenten (`ncnn` und `Real-ESRGAN`-Modelle) stehen unter der BSD-3-Clause-Lizenz; Details siehe [THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md).
+- This project is licensed under the [Apache License 2.0](LICENSE).
+- Bundled third-party components (`ncnn` and `Real-ESRGAN` models) are licensed under the BSD-3-Clause License; see [THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md) for details.
