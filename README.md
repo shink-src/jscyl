@@ -8,7 +8,7 @@ A Java (Maven) library for AI-based image upscaling (compatible with [Upscayl](h
 - Maven 3.9+
 - JVM flag: `--enable-native-access=ALL-UNNAMED` (or the respective module name)
 
-The native `ncnn.dll` for `windows-x86_64` is bundled at `src/main/resources/natives/windows-x86_64/ncnn.dll` and loaded automatically. Alternatively, you can specify a custom path via `-Djscyl.ncnn.path=/path/to/ncnn.dll` (or `libncnn.so` / `libncnn.dylib`).
+Native `ncnn` libraries for `windows-x86_64` (`src/main/resources/natives/windows-x86_64/ncnn.dll`) and `linux-x86_64` (`src/main/resources/natives/linux-x86_64/libncnn.so`) are bundled and loaded automatically. Alternatively, you can specify a custom path via `-Djscyl.ncnn.path=/path/to/ncnn.dll` (or `libncnn.so` / `libncnn.dylib`).
 
 ## Build & Test
 

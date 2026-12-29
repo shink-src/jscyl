@@ -72,6 +72,14 @@ public final class NcnnLoader {
             loadedLookup = SymbolLookup.libraryLookup(libFileName, Arena.global());
             return loadedLookup;
         } catch (IllegalArgumentException e) {
+            if ("libncnn.so".equals(libFileName)) {
+                try {
+                    loadedLookup = SymbolLookup.libraryLookup("libncnn.so.1", Arena.global());
+                    return loadedLookup;
+                } catch (IllegalArgumentException ignored) {
+                    // Fall through to report the primary error below.
+                }
+            }
             throw new NcnnException(
                     "Could not load ncnn native library '" + libFileName
                             + "' from classpath (" + resourcePath + ") or system path. "
@@ -86,6 +94,7 @@ public final class NcnnLoader {
         tempDir.toFile().deleteOnExit();
         Path target = tempDir.resolve(libFileName);
         Files.copy(in, target, StandardCopyOption.REPLACE_EXISTING);
+        target.toFile().setExecutable(true, true);
         target.toFile().deleteOnExit();
         return target;
     }

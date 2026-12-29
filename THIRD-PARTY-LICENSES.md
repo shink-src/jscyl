@@ -7,7 +7,7 @@ This project bundles the following third-party components:
 ## Tencent ncnn
 
 - Source: https://github.com/Tencent/ncnn
-- Bundled artifact: `src/main/resources/natives/windows-x86_64/ncnn.dll`
+- Bundled artifacts: `src/main/resources/natives/windows-x86_64/ncnn.dll`, `src/main/resources/natives/linux-x86_64/libncnn.so`
 - License: BSD-3-Clause
 
 ```text
