@@ -104,7 +104,7 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 ## Real-ESRGAN (Pretrained Models)
 
 - Source: https://github.com/xinntao/Real-ESRGAN
-- Bundled artifacts: `src/main/resources/models/jscyl/realesr-animevideov3-x2.*`, `src/main/resources/models/jscyl/realesr-animevideov3-x4.*`
+- Bundled artifacts: `src/main/resources/models/jscyl/realesr-animevideov3-x2.*`, `src/main/resources/models/jscyl/realesr-animevideov3-x4.*`, `src/main/resources/models/jscyl/realesrgan-x4plus.*`
 - License: BSD-3-Clause
 
 ```text
@@ -137,4 +137,26 @@ SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
 CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+```
+
+---
+
+## 4x SGI (Pretrained Model)
+
+- Author: chrisnonyminus
+- Source: https://openmodeldb.info/models/4x-SGI
+- Bundled artifacts: `src/main/resources/models/jscyl/4x_SGI.*` (converted from the official PyTorch `.pth` release to ncnn FP16 `.param`/`.bin` format)
+- License: GPL-3.0-only (GNU General Public License v3.0)
+
+Full license text: https://www.gnu.org/licenses/gpl-3.0.txt
+
+```text
+This model is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, version 3 of the License.
+
+This model is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU General Public License for more details.
 ```

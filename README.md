@@ -53,4 +53,4 @@ try (ImageUpscaler upscaler = ImageUpscaler.create(
 ## Licenses
 
 - This project is licensed under the [Apache License 2.0](LICENSE).
-- Bundled third-party components (`ncnn` and `Real-ESRGAN` models) are licensed under the BSD-3-Clause License; see [THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md) for details.
+- Bundled third-party components have their own licenses (`ncnn` and `Real-ESRGAN` models under the BSD-3-Clause License; `4x_SGI` under GPL-3.0-only); see [THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md) for details.
